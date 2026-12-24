@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+vite.config.ts.timestamp-*.mjs
+bun.lockb
+screenshots-report.json
+.env
+.env.*
+!.env.example

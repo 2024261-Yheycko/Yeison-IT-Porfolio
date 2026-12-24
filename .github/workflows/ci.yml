@@ -1,0 +1,19 @@
+name: Portfolio checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run health
+      # Production dependencies only: build-time advisories (Tailwind 3 toolchain) are tracked separately.
+      - run: npm audit --omit=dev --audit-level=moderate
